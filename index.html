@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beam — 3D Portfolio</title>
+<meta name="description" content="พอร์ตโฟลิโอ 3 มิติของ Beam นักศึกษาวิศวกรรมเครื่องกลที่เขียนโปรแกรม Python และ C — สำรวจห้องทำงาน ดูผลงาน ทักษะ และช่องทางติดต่อ">
+<meta name="theme-color" content="#10131a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beam — 3D Portfolio">
+<meta property="og:description" content="สำรวจห้องทำงานแบบ 3 มิติ ดูผลงาน ทักษะ และช่องทางติดต่อของ Beam">
+<meta name="twitter:card" content="summary">
+<!-- เพิ่มเมื่อมีลิงก์จริง: <meta property="og:url" content="..."> และ <meta property="og:image" content="..."> -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310131a'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23e8b74b' font-family='monospace'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="canvas-wrap" aria-hidden="true"></div>
+
+<div id="gate">
+  <div class="gate-year">2026</div>
+  <div class="gate-name">Beam <span class="dim">// 3D portfolio</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  <div class="progress-pct" id="progPct">0%</div>
+  <button id="enterBtn" disabled>ENTER</button>
+</div>
+
+<div class="hud" id="brand">
+  <div class="b1">BEAM</div>
+  <div class="b2">developer · engineering student</div>
+</div>
+<div class="hud" id="hint">ลากซ้ายเพื่อหมุน · Shift + คลิกขวาลากเพื่อแพน · scroll/pinch เพื่อซูม · คลิกวัตถุในฉากเพื่อดูรายละเอียด</div>
+<div id="hover-tip"></div>
+
+<nav id="nav" aria-label="เมนูหลัก">
+  <button data-target="home" class="active">Home</button>
+  <button data-target="about">About</button>
+  <button data-target="projects">Projects</button>
+  <button data-target="skills">Skills</button>
+  <button data-target="contact">Contact</button>
+</nav>
+
+<div id="panel" role="dialog" aria-label="รายละเอียด" aria-hidden="true">
+  <button class="close" id="panelClose">✕ close</button>
+  <div id="panelBody"></div>
+</div>
+
+<div id="fallback">
+    <div>
+      <h2>เบราว์เซอร์นี้ไม่รองรับ WebGL</h2>
+      <p>ลองเปิดด้วยเบราว์เซอร์รุ่นใหม่ เช่น Chrome, Edge หรือ Safari เพื่อชมพอร์ตแบบ 3D นี้</p>
+    </div>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:300;overflow:auto;background:#10131a;color:#e7e9ee;padding:40px;font-family:system-ui,'Noto Sans Thai',sans-serif;line-height:1.7">
+    <h1>Beam — developer · engineering student</h1>
+    <p>นักศึกษาวิศวกรรมเครื่องกลจากประเทศไทย เขียนโปรแกรมด้วย Python และ C เน้นโค้ดที่เรียบง่าย กระชับ และเป็นฟังก์ชัน</p>
+    <h2>ผลงาน</h2>
+    <ul>
+      <li><strong>Voice-Controlled AI Assistant</strong> — ผู้ช่วยสั่งงานด้วยเสียงบน Windows ใช้ Ollama (gemma3:1b), Google Speech-to-Text และ edge-tts เสียงไทย</li>
+      <li><strong>Interactive Letter Page</strong> — หน้าเว็บจดหมายแสดงความยินดีแบบอินเทอร์แอกทีฟ แตะเพื่อเปิดซอง มีแกลเลอรีรูป เพลงประกอบ และตัวนับวัน (<a href="https://beambeem1.github.io/Congratulations4/" style="color:#e8b74b">เปิดดู</a>)</li>
+      <li><strong>Engineering Mechanics Problem Sets</strong> — แก้โจทย์สมดุลแรงในระบบ 3 มิติ</li>
+    </ul>
+    <h2>ทักษะ</h2>
+    <p>Python, C, JavaScript, HTML/CSS · automation · AI tooling · Ollama · STT/TTS APIs · Three.js</p>
+    <p>พอร์ตโฟลิโอแบบ 3 มิตินี้ต้องเปิด JavaScript เพื่อใช้งานเต็มรูปแบบ</p>
+    <h2>ติดต่อ</h2>
+    <p>อีเมล: <a href="mailto:jakree2550.beam@gmail.com" style="color:#e8b74b">jakree2550.beam@gmail.com</a><br>
+       โทร: <a href="tel:0949684966" style="color:#e8b74b">094 9684966</a><br>
+       Instagram: <a href="https://www.instagram.com/b.eem._/" style="color:#e8b74b">instagram.com/b.eem._</a></p>
+  </div>
+</noscript>
+
+<script src="script.js"></script>
+</body>
+</html>
